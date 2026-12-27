@@ -1,0 +1,59 @@
+南湖飞车 · 非商业使用与协作许可 1.0
+NANHU GP · Noncommercial Use and Collaboration License 1.0
+
+Copyright (c) 2026 Jiale Zhao
+项目主页 https://github.com/Zhaojiale-pku/NanhuGP
+
+一、范围
+
+本许可适用于《南湖飞车》仓库中 Jiale Zhao 有权按本许可提供的原创代码、工具、
+文档、剧情、美术和其他原创内容，以及按本许可提交的贡献。各作者保留其著作权。
+本项目公开源码，欢迎非商业使用和协作。商业使用须事先取得 Jiale Zhao 的书面许可。
+
+二、非商业使用
+
+在遵守本许可的条件下，权利人在相关权利的保护期内，在全球范围内免费、非独占地
+允许你为非商业目的下载、安装、运行、研究、复制、修改、编译和测试本项目。
+你可以为非商业目的创建分支、参与合作开发，以及免费发布、传播原版或修改版的
+源码和可执行版本。个人游玩、无偿协作和不以营利为目的的学习研究属于允许用途。
+
+分享时请保留已有版权和署名信息、本许可全文、项目主页及适用的第三方许可和
+来源声明。修改版应标明改动及修改者，不得冒充官方版本或暗示作者为其背书。
+本项目所覆盖的原有内容仍按本许可提供，不得将其转授为允许商业使用的内容。
+
+三、商业授权
+
+本许可不授予以获取商业利益或报酬为目的使用本项目的权利。未经事先书面许可，
+不得出售、出租、收费提供本项目或其修改版，不得将本项目受本许可保护的部分用于
+商业游戏、付费服务、广告变现、商业推广、收费代工或其他营利性产品或服务。
+免费提供下载但通过服务收费、广告或内购等方式营利，也属于商业使用。
+
+申请商业授权请联系 Jiale Zhao，说明拟使用的内容、用途、平台、地区和期限。
+邮箱 2725325807@qq.com，QQ 2725325807，请注明来意。提交申请、收到自动回复、
+获得仓库访问权限或提交被合并，均不表示已取得商业许可。书面授权以明确同意的范围为准。
+
+四、其他权利
+
+本许可不改变第三方代码、字体、音效、地理数据等各自的许可，详见 THIRD_PARTY.md、
+licenses/ 及相关文件中的声明。独立许可的材料按其原许可使用，不附加本许可的
+非商业限制。使用者应自行取得其用途所需的其他权利。本许可不授予商标、标识、
+肖像或其他独立权利，不限制依法无需许可的使用，也不限制平台服务条款允许的
+仓库浏览与派生操作。贡献者的原创内容仍归贡献者所有，另行授权见 CONTRIBUTING.md。
+
+五、责任
+
+本项目按现状提供。在适用法律允许的范围内，权利人不承诺无缺陷、适用于特定
+用途或不侵犯第三方权利。违反本许可的，应停止未获授权的使用和传播，依法承担
+相应责任。法律规定不得排除或限制的责任不受影响。
+
+English summary
+
+Source available for noncommercial use and collaboration. You may use, study,
+modify, build and redistribute the project for free for noncommercial purposes.
+Keep the copyright notices, this license, the project link and applicable
+third-party notices. Identify modifications and do not imply endorsement.
+Commercial use requires the prior written permission of Jiale Zhao.
+Contact 2725325807@qq.com and state your intended use. Separately licensed
+components retain their own terms. No trademark rights are granted.
+The project is provided as is, subject to applicable law.
+The Chinese text above is the controlling license.
