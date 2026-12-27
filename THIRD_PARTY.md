@@ -29,4 +29,10 @@
 | `assets/sound/salute.pcm.xz` | rubberduck 的 [25 CC0 Bang / Firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx)，CC0。剪辑与混音见[制作记录](assets/sound/salute-credit.txt)。 |
 | `src/rescue23.h` | 指数阻尼参考 [three.js MathUtils](https://github.com/mrdoob/three.js/blob/dev/src/math/MathUtils.js)。保留 [three.js MIT 原文](licenses/three-MIT.txt)。 |
 
-编译器、Python 库和可选的 Blender 由开发者自行安装。它们有各自的许可。本项目的非商业许可不会改变第三方字体、音效、地图数据、商标、人物肖像或其他独立权利的适用条件。制作单独的二进制发行包前应再核对实际随包内容。
+编译器、Python 库和可选的 Blender 由开发者自行安装。它们有各自的许可。本项目的非商业许可不会改变第三方字体、音效、地图数据、商标、人物肖像或其他独立权利的适用条件。
+
+## Windows 游戏包
+
+免安装包内的 `NanhuGP.exe` 使用 MinGW-w64 和 GCC 生成，静态链接的运行库声明、许可与 [GCC 运行库例外](https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html) 随包保存在 `Docs/runtime/`。包括 MinGW-w64 CRT、winpthreads、GCC 系列许可和例外原文。归档使用 7-Zip，压缩包未附带压缩软件或自解压程序。下载游戏不需要安装编译器。
+
+`Docs/` 包含作者信息、原创部分的许可、第三方来源、驾驶和地形说明。地物数据的独立获取方式及许可同时保存在 `data/map-credits.txt` 中。

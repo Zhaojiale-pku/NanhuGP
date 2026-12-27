@@ -2,6 +2,12 @@
 
 **从黄冈中学的校门出发，第一圈交给你。**
 
+<a href="https://github.com/Zhaojiale-pku/NanhuGP/releases/latest/download/NanhuGP-Windows-x64.7z"><img src="docs/images/windows.png" width="326" alt="下载南湖飞车 Windows x64 免安装版"></a>
+
+[直接下载 Windows 游戏包](https://github.com/Zhaojiale-pku/NanhuGP/releases/latest/download/NanhuGP-Windows-x64.7z)　·　[发行说明与校验值](https://github.com/Zhaojiale-pku/NanhuGP/releases/latest)
+
+**完整解压后，双击 `NanhuGP.exe` 就能玩。** 保留旁边的 `data` 文件夹。无需编译，支持离线游玩。下载和解压共建议预留 16 GiB。
+
 [看怎么玩](#怎么跑第一圈)　·　[在电脑上运行](#在-windows-上运行)　·　[制作故事](#从一张校园平面图说起)　·　[来留句话](https://github.com/Zhaojiale-pku/NanhuGP/discussions/1)　·　[一起开发](#一起做下一条赛道)
 
 > **安全提示**　游戏含虚拟竞速、追车、飞跃及灾害救援场景。请勿在校园或公共道路上模仿危险驾驶。遇到险情，请听从现场专业人员指引。
@@ -18,7 +24,7 @@
 
 这就是《南湖飞车》的起点。今天你可以在这里跑一场夜赛，跟随一封封家书穿过山海，或者换上砂石胎，看看自己敢在山口多晚踩下刹车。
 
-**Windows 原生单机游戏**　·　公开源码版 **1.1.1**　·　键盘、鼠标菜单及 XInput 手柄　·　支持离线游玩
+**Windows 原生单机游戏**　·　**1.1.1**　·　键盘、鼠标菜单及 XInput 手柄　·　源码公开协作
 
 ## 写给从南湖出发的你
 
@@ -94,7 +100,7 @@
 | 第 25 至 30 版 | 开始做天山拉力。把草原长路、临崖弯、轮胎和扬尘放在一起试，随后把两档极速的纪录分开。 |
 | 第 31 至 35 版 | 校园与山海内容合进同一款游戏。合并后又找回原来的驾驶手感，让高速阻力逐渐增加，给氮气留出继续提速的空间。 |
 | 《南湖飞车》1.0.1 至 1.0.4 | 拉力车开进竞技车库，重做赛事镜头。追圈提示移到左侧，补上最快圈回放、存档副本与异常恢复。 |
-| 1.1.0 至 1.1.1 | 首页整理成三个入口。这次把可独立构建的源码、南湖 S8 和制作工具放上 GitHub，邀请你一起做下一段路。 |
+| 1.1.0 至 1.1.1 | 首页整理成三个入口。把可独立构建的源码、南湖 S8 和制作工具放上 GitHub，也给想直接上路的朋友准备了 Windows 免安装包。 |
 
 *早期阶段根据本地 Git 快照、驾驶指南和测试记录整理。公开仓库的提交历史从这次协作版开始。*
 
@@ -113,7 +119,25 @@
 
 ## 在 Windows 上运行
 
-这里提供可自行编译的源码和构建素材。已经有游戏文件的朋友，双击与 `data` 放在一起的 `NanhuGP.exe` 就能玩。第一次从 GitHub 下载，请先[获取源码 ZIP](https://github.com/Zhaojiale-pku/NanhuGP/archive/refs/heads/main.zip) 并解压，或用 Git 克隆。
+1. 在 Windows 电脑上点击 [**下载游戏**](https://github.com/Zhaojiale-pku/NanhuGP/releases/latest/download/NanhuGP-Windows-x64.7z)，得到 `NanhuGP-Windows-x64.7z`。GitHub 的 `Code → Download ZIP` 和 `Source code` 留给想看源码的朋友。
+2. 把整个压缩包解压到一个新文件夹。在 [Windows 11 24H2 及更新版本](https://support.microsoft.com/zh-cn/windows/experience/storage-filemanagement/zip-and-unzip-files) 可以右键选择「全部解压缩」。没有这个选项时，可以用 [7-Zip](https://www.7-zip.org/) 解压。
+3. 打开解压后的文件夹，双击 `NanhuGP.exe`。第一次建议进 **竞技**，按 **T** 找到「凝晖破晓」。按 **H** 可在首页看驾驶指南。
+
+游戏需要 64 位 Windows 和支持 OpenGL 4.0 兼容模式的显卡驱动。解压后约 11.2 GiB，游戏程序和 `data` 要放在一起。更新时请解压到新文件夹。进度保存在用户目录里。
+
+<details>
+<summary>下载、解压或启动时遇到问题</summary>
+
+- 只看到 `build.py` 和 `src` 时，说明下载了源码。请到[发行页](https://github.com/Zhaojiale-pku/NanhuGP/releases/latest)点文件名以 `.7z` 结尾的附件。
+- 程序提示缺少资源时，请先退出游戏，再把整个压缩包解压到新文件夹。避免在压缩包预览窗口中启动。
+- 这个个人作品暂未使用商业代码签名证书。遇到安全提示时，请先确认来源，核对发行页的 SHA-256。校验值不一致请勿运行。无需关闭系统安全防护。
+- 如果画面无法启动，请先核对显卡驱动和 OpenGL 支持。仍有问题欢迎[留言](https://github.com/Zhaojiale-pku/NanhuGP/discussions)，请遮住截图中的个人信息。
+
+</details>
+
+### 想自己编译或参与开发
+
+免安装包由对应版本的公开源码构建，保留相同的车型、场景、赛制和存档规则。只想玩的话，操作到上面第三步就好。想改车、做赛道或者参与开发，可以[获取源码 ZIP](https://github.com/Zhaojiale-pku/NanhuGP/archive/refs/heads/main.zip) 并解压，或用 Git 克隆。
 
 ```powershell
 git clone https://github.com/Zhaojiale-pku/NanhuGP.git
@@ -136,14 +160,14 @@ py -3.13 -m venv .venv
 .\NanhuGP.exe
 ```
 
-首次构建请预留 **至少 16 GiB** 可用空间。需要支持 OpenGL 4.0 兼容模式的显卡驱动。构建会展开素材、生成校园、烘焙光照、编译并校验约 11.3 GiB 的运行资源。程序和 `data/` 要放在一起。已完成的地图可以复用，内存紧张时用 `build.py --jobs 1`。编辑 C++ 后用 `build.py --code-only`。
+首次构建请预留 **至少 16 GiB** 可用空间。构建会展开素材、生成校园、烘焙光照、编译并校验约 11.2 GiB 的运行资源。已完成的地图可以复用，内存紧张时用 `build.py --jobs 1`。编辑 C++ 后用 `build.py --code-only`。
 
 日常开发无需 Blender、Git LFS、网页服务器、第三方游戏安装包或作者的本机工程。Python 依赖与编译器备齐后，构建过程可以离线完成。
 
 <details>
 <summary>存档位置，以及公开版与开发者电脑上的游戏有什么区别</summary>
 
-公开版把进度保存在 `%LOCALAPPDATA%\NanhuGP-Dev`，与日常客户端隔离。想换电脑，建议退出游戏后备份整个档案目录。详细步骤见[驾驶指南](docs/play.md)。
+免安装版和自行编译的公开版都把进度保存在 `%LOCALAPPDATA%\NanhuGP-Dev`，与日常客户端隔离。想换电脑，建议退出游戏后备份整个档案目录。详细步骤见[驾驶指南](docs/play.md)。
 
 两边采用相同的赛道、光照、物理、氮气、天气、计时和影车规则，南湖 S8 在两边都能开。公开版有 33 辆车，S8 在车库第 21 位。开发者的日常客户端另外保留一辆未在此分发的第三方 458 Spider，沿用第 21 位，S8 排在第 34 位。这样能保留旧车的圈速和影车编号。
 

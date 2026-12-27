@@ -59,6 +59,21 @@ GitHub Actions 运行输入检查、编译和无窗口测试。手动触发时�
 3. 切换首页模式不应改写所选赛道和车辆。剧情退回先前的列表与选择。开发者信息仅见于标题页和指南。
 4. 不把编译或显卡诊断输出提交到仓库。每次正式发布提交一份 Git 记录和三段式版本标签。
 
+## 制作与核验 Windows 免安装包
+
+[打包工具](../tools/package_windows.py) 只读已构建的协作版，在 `dist/` 生成 7z 和 SHA-256 文件。它不会上传附件。打包、桌面验收和发布是分开的步骤。
+
+1. 在与版本标签一致的干净代码和素材上执行全量构建。确认 `src/product.h` 的三段式版本、`src/community.h`、南湖 S8 和 `data/manifest31.txt`，运行上面的资源和存档测试。不要使用个人客户端目录。
+2. 使用同一套 MSYS2 UCRT64 环境。另备 64 位 [7-Zip](https://www.7-zip.org/)，临时解压校验建议再留 16 GiB 空间。不支持文件硬链接时会临时复制资源，建议再多留 12 GiB。使用下方命令，按实际安装位置指定 `--archiver`。
+3. 脚本只暂存程序、清单内的运行资源、说明和许可。它会验证输入，解压到含中文与空格的独立目录，逐文件对比大小和 SHA-256，并再次运行 `--check-data`。目标文件已存在时停止，不会覆盖上次发布的包。
+4. 用最终压缩包从新目录解压，按普通玩家的方式启动，检查首页、竞技、剧情、拉力赛与重启读档。使用单独的测试档案，核对投放内容及下面的公开前检查。把 `.7z` 作为版本标签的 [GitHub Release 附件](https://docs.github.com/zh/repositories/releasing-projects-on-github/about-releases)，不提交成品文件到 Git。
+5. 在发行说明里写上版本、构建提交、文件名、容量和 SHA-256。保持附件名为 `NanhuGP-Windows-x64.7z`，以便[首页下载按钮一直指向最新正式版](https://docs.github.com/zh/repositories/releasing-projects-on-github/linking-to-releases)。发布后用未登录的访问方式下载核对。
+
+```powershell
+python -X utf8 tools/package_windows.py --archiver "C:\Program Files\7-Zip\7z.exe"
+Get-FileHash -Algorithm SHA256 .\dist\NanhuGP-Windows-x64.7z
+```
+
 ## 公开前的内容检查
 
 - 按[合作约定](../CONTRIBUTING.md#一起守护这份校园记忆)检查这次改动。引用史实请附上原始公开出处，剧情人物和情节要与史料区分开。宣传图和片段也需保留必要的安全提示、素材署名和 AI 内容说明。
