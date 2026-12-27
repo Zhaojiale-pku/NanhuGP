@@ -20,7 +20,7 @@ from depot32 import write, displays, safe
 from tools.campus import ASSETS, SRC, DATA, STAGE, run, NAMES, map_files, cook
 from manifest31 import inventory, NAME, run as manifest
 import type31
-from tools import garage
+from tools import garage, aid_signs
 
 INDEX=ROOT/'assets.sha256'
 SUBDIRS=('cars','terrain','roads','sound','story','relief','station')
@@ -94,6 +94,8 @@ def expand():
             if not 0 < len(objects) <= 32 << 20:
                 raise ValueError('地物数据长度错误 '+name)
             raw += objects
+        if name in aid_signs.SITES:
+            raw = aid_signs.build(name, raw)
         write(DATA/name,raw)
     write(DATA/'map-credits.txt', (ASSETS/'osm/NOTICE.txt').read_bytes())
     for name,mode in [('surface','RGBA'),('normal','LA')]:

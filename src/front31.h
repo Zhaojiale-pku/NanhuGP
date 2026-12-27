@@ -51,7 +51,7 @@ constexpr const char* menu[]={"竞速出发","吊销的驾驶证","穿过风暴"
 constexpr const char* deck[]={"RACING","STORY   01","STORY   02","STORY   03","JOURNEYS","STORY   04","RALLY"};
 constexpr const char* taleName[]={"一封平安","窑火","第一台泵","一声长笛","有票","江上的信","山腰的光","高原来信"};
 constexpr const char* talePlace[]={"河西驿道","徽州夜渡","汉阳机厂","陇山煤线","秦岭慢车","江汉客专","峡江救援","雪域航路"};
-constexpr const char* objectives[]={"快上车，今晚去看南湖的灯。","南湖东站   /   夜间高速","荒原边境   /   重装空投","云岭上游   /   逆流救援","八段行程","汶川地震救援   /   二〇〇八年五月","巴音布鲁克   /   四个计时赛段"};
+constexpr const char* objectives[]={"快上车，今晚去看南湖的灯。","南湖东站   /   夜间高速","北岭机场   /   重装空投","云岭上游   /   逆流救援","八段行程","汶川地震救援   /   二〇〇八年五月","巴音布鲁克   /   四个计时赛段"};
 constexpr const char* storyKey[]={"高铁不会等人","运输机舱门","夜雨送电","逆流上山"};
 constexpr const char* lead[]={"夜雨中追上列车，避开前方车流。","驶入尾舱，空降后为七号车开路。","村外只剩一盏灯。把发电车送到救护站。","水已漫过门槛。接上爸妈，一个也不能少。"};
 float rowY(int i){return 239+74.f*i;}
@@ -129,7 +129,7 @@ void title(){
   detail=string("驾驶载具     /     ")+means[ride];
  }else{
   int c=menuCard22();large=storyKey[c];detail=lead[c];t=stage22.best[c];
-  if(c==2)header="荒原边境   /   风暴护送";
+  if(c==2)header="北岭山口   /   风暴护送";
  }
  if(t>0){say("最佳用时   "+timer(t),1516,156,21,mint,text,1);}
  float start=629+27*fly;

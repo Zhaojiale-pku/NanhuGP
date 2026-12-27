@@ -125,7 +125,8 @@ void titleMenu(){
  Front31::optionKey(78,819,135,Bind31::padLast?"BACK":"H","指南");
  Front31::optionKey(247,819,135,Bind31::padLast?"RB":"O","设置");
  Front31::optionKey(414,819,164,Bind31::padLast?"B":"ESC","退出");
- say(Bind31::padLast?"摇杆或十字键    切换模式":"方向键或滚轮    切换模式",647,822,18,quiet);
+ say("虚拟赛道，请勿在现实中模仿危险驾驶。",647,799,22,cloud,text,0,1,.2f,515);
+ say(Bind31::padLast?"摇杆或十字键    切换模式":"方向键或滚轮    切换模式",647,837,17,quiet);
  actButton(1190,799,329,call,true,tint);
  Front31::status();if(Front31::question)Front31::leave();
 }

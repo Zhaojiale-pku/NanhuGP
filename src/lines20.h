@@ -1,4 +1,4 @@
-// 由 lines20.py 生成。实际句长和口型来自随包音轨。
+// 由 lines20.py 生成。时长沿用原分镜，现版本只显示字幕。
 struct Cue20{float at;int who;float length;};
 constexpr float openingTime=35.7f,closingTime=46.9f;
 constexpr Cue20 before20[]={{1.340f,0,4.500f},{5.450f,2,2.780f},{8.350f,1,3.080f},{12.340f,2,3.950f},{17.150f,1,3.620f},{21.870f,2,4.130f},{30.220f,4,3.690f}};

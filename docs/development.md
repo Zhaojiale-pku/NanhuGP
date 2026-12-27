@@ -59,6 +59,12 @@ GitHub Actions 运行输入检查、编译和无窗口测试。手动触发时�
 3. 切换首页模式不应改写所选赛道和车辆。剧情退回先前的列表与选择。开发者信息仅见于标题页和指南。
 4. 不把编译或显卡诊断输出提交到仓库。每次正式发布提交一份 Git 记录和三段式版本标签。
 
+## 公开前的内容检查
+
+- 按[合作约定](../CONTRIBUTING.md#一起守护这份校园记忆)检查这次改动。引用史实请附上原始公开出处，剧情人物和情节要与史料区分开。宣传图和片段也需保留必要的安全提示、素材署名和 AI 内容说明。
+- 运行 `python -X utf8 tools/audit.py`，再看一遍 `git diff --cached` 的文件和图片。自动检查可以发现部分位置元数据、路径和凭据，识别人脸、学校内部信息、素材权属和历史表述仍需要人工检查。
+- 计划在中国大陆公开发行、运营或制作正式安装包时，单独确认出版要求、选题、地图、素材和未成年人保护事项。涉及个人隐私或尚未公开的内容，请按[私下反馈说明](../SECURITY.md)处理。
+
 ## 资料
 
 [MinGW-w64 与 MSYS2 环境](https://www.msys2.org/docs/environments/) · [GitHub 文件大小说明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) · [Xbox 菜单导航建议](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) · [Windows 顶层窗口枚举](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumwindows) · [文件共享与锁](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)

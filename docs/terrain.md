@@ -8,6 +8,8 @@
 
 [高程层](../assets/relief/)来自 AWS Terrain Tiles 的 Terrarium 高程。SRTM data courtesy of the U.S. Geological Survey. SRTM source NASA / NGA. GMTED2010 data courtesy of the U.S. Geological Survey. 另见[素材来源](../THIRD_PARTY.md)。
 
+场地名用来区分故事。山口、起降区、建筑和路线均为游戏关卡设计，无法据此判断现实设施、救灾人员行踪或通行条件。请勿为了复现赛道去校园或道路冒险实测。
+
 ## 文件编号
 
 | 编号 | 场地 | 编号 | 场地 |

@@ -2,6 +2,10 @@ name: 遇到问题了？一起看看
 description: 告诉我们当时发生了什么，我们会试着在同一段路上重现。
 title: "[问题] "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开显示。请遮住姓名、人脸、车牌、定位和本机路径。涉及隐私、权利或程序安全的问题，请[私下联系开发者](https://github.com/Zhaojiale-pku/NanhuGP/blob/main/SECURITY.md)。
   - type: input
     id: version
     attributes:

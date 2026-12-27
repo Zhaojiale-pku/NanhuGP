@@ -6,6 +6,10 @@
 
 写几步操作和你看到的结果。如果是画面或手感调整，欢迎附上截图或短片。还有想请大家帮忙验证的地方，也可以写在这里。
 
+## 公开前再看一眼
+
+请对照[创作与分享约定](https://github.com/Zhaojiale-pku/NanhuGP/blob/main/CONTRIBUTING.md#一起守护这份校园记忆)，检查截图、存档、位置和人物隐私。涉及史实、地图、第三方素材或 AI 生成内容时，请说明出处、许可、改编和标识情况。敏感问题可[私下反馈](https://github.com/Zhaojiale-pku/NanhuGP/blob/main/SECURITY.md)。
+
 ## 署名与分享
 
 谢谢你的时间！准备合并时，请确认下面两项。如果还在讨论阶段，可以先留空。

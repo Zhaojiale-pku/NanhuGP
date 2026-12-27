@@ -2,6 +2,10 @@ name: 玩法与功能建议
 description: 描述一次你希望获得的驾驶体验
 title: "[建议] "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开显示。请遮住姓名、人脸、车牌、定位和本机路径。涉及隐私、权利或程序安全的问题，请[私下联系开发者](https://github.com/Zhaojiale-pku/NanhuGP/blob/main/SECURITY.md)。
   - type: textarea
     id: why
     attributes:

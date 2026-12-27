@@ -159,7 +159,16 @@ void merge33(const string& cmd){
     }
     check(phase==Finish&&!failed&&station.passed==5,"train finish");
     cleanInput();
-    for(int j=0;j<120*64&&station.tail<closingTime;j++){Game32::tick();clockT+=dt;if(j==1550)shot("story-ending");}
+    bool consequence=false;
+    for(int j=0;j<120*64&&station.tail<closingTime;j++){
+     Game32::tick();clockT+=dt;
+     if(j==1550)shot("story-ending");
+     if(!consequence&&station.tail>=after20[6].at+1.f){
+      check(station.ending&&station.tail<after20[6].at+after20[6].length,"epilogue cue");
+      shot("story-consequence");consequence=true;
+     }
+    }
+    check(consequence,"missing license scene");
     check(station.ending&&station.tail>=closingTime-.01f,"train end");
     report<<"rail end / overtakes "<<station.overtakes<<" / gates "<<station.passed<<" / "<<station.tail<<endl;
     hit(VK_ESCAPE);

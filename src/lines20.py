@@ -14,14 +14,14 @@ ending=[
  (13.18,1,2.74,"我就差一点儿。"),
  (16.12,3,4.25,"先喘口气。来，钥匙给我。"),
  (20.86,3,2.90,"走吧，先跟我回去。"),
- (24.31,4,4.15,"那晚我被带走了。后来，我被终身禁驾。"),
+ (24.31,4,4.15,"驾照被吊销了。从那以后，我没再开过车。"),
  (29.95,4,4.60,"很久以后，我在失恋博物馆，又见到了我的车。"),
  (35.55,4,3.47,"她没有回头。我也没有再等。"),
  (40.51,4,4.88,"那天，我走回家。给自己，煮了一碗面。")]
 if __name__=="__main__":
  from pathlib import Path
  p=Path("src/lines20.h")
- p.write_text("""// 由 lines20.py 生成。实际句长和口型来自随包音轨。
+ p.write_text("""// 由 lines20.py 生成。时长沿用原分镜，现版本只显示字幕。
 struct Cue20{float at;int who;float length;};
 constexpr float openingTime=35.7f,closingTime=46.9f;
 constexpr Cue20 before20[]={"""+",".join("{%.3ff,%d,%.3ff}"%l[:3] for l in opening)+"};\nconstexpr Cue20 after20[]={"+",".join("{%.3ff,%d,%.3ff}"%l[:3] for l in ending)+"};\n",'utf8')
