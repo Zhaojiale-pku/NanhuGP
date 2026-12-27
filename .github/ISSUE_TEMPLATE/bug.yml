@@ -1,0 +1,26 @@
+name: 遇到问题了？一起看看
+description: 告诉我们当时发生了什么，我们会试着在同一段路上重现。
+title: "[问题] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 游戏版本（不清楚也可以先留空）
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 出现位置
+      options: ["竞技", "剧情", "拉力赛", "主菜单或设置", "记录或影车", "构建", "其他"]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 你看到了什么？
+      description: 记得的话，可以带上车名、场地、极速档和操作。截图请先遮住个人信息，存档留在自己电脑上就好。
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows 版本、显卡、驱动与输入设备

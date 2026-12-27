@@ -1,0 +1,15 @@
+name: 玩法与功能建议
+description: 描述一次你希望获得的驾驶体验
+title: "[建议] "
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: 现在遇到了什么问题，想获得什么体验
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: 怎样在游戏中判断改善了
+      description: 可写路线、车型、操作、对照和可能影响的旧记录。

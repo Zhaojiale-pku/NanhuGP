@@ -1,0 +1,54 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+      - uses: msys2/setup-msys2@v2
+        id: msys2
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-binutils
+      - name: 设置 MinGW-w64
+        shell: pwsh
+        env:
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
+        run: |
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:MSYS2_LOCATION\ucrt64\bin"
+          python -m pip install -r requirements.txt
+      - name: 核验输入文件和仓库边界
+        shell: pwsh
+        run: python -X utf8 tools/audit.py
+      - name: 编译正式和诊断入口
+        shell: pwsh
+        run: |
+          windres --codepage=65001 src/client32.rc -O coff -o client.o
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          g++ src/main.cpp client.o -std=c++17 -O1 -static -mwindows -o NanhuGP.exe -lgdi32 -lopengl32 -lwinmm -pthread
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          g++ -std=c++17 -DCHIJING_DIAGNOSTICS -fsyntax-only src/main.cpp
+      - name: 离线圈速、影车、存档回归
+        shell: pwsh
+        run: python -X utf8 -u tools/test.py --routes-only
+      - name: 手动触发时全量生成并校验游戏
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: python -X utf8 -u build.py --jobs 2

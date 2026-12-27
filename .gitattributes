@@ -6,4 +6,5 @@
 *.otf binary
 *.jpg binary
 *.png binary
+*.webp binary
 *.xz binary

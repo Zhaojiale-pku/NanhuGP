@@ -1,0 +1,64 @@
+# 工程与测试
+
+## 仓库地图
+
+| 开发目标 | 建议从这里开始 |
+| --- | --- |
+| Windows 入口、资源与循环 | [main.cpp](../src/main.cpp)、[runtime32.h](../src/runtime32.h)、[guard31.h](../src/guard31.h)。客户端通过头文件组合成一个主要翻译单元。 |
+| 首页、故事分页、车库 | [retail32.h](../src/retail32.h) 管输入与状态，[menus32.h](../src/menus32.h) 和 [crossroads33.h](../src/crossroads33.h) 负责画面，[guide31.h](../src/guide31.h) 负责操作说明。 |
+| 车辆与手感 | [cars.h](../src/cars.h)、[race.h](../src/race.h)、[drive10.h](../src/drive10.h)、[balance31.h](../src/balance31.h)。公路和砂石驾驶分别测试。 |
+| 赛道与渲染 | [track.py](../src/track.py)、[bake.py](../src/bake.py)、[light.cpp](../src/light.cpp)、[render.h](../src/render.h)、[venues32_scene.h](../src/venues32_scene.h)。 |
+| 剧情与拉力 | [station.h](../src/station.h)、[journey21.h](../src/journey21.h)、[signal22.h](../src/signal22.h)、[series32.h](../src/series32.h)、[rally25.h](../src/rally25.h)。 |
+| 计时与影车 | [storage31.h](../src/storage31.h)、[import33.h](../src/import33.h)、[ghost.h](../src/ghost.h)、[course_records.h](../src/course_records.h)。 |
+| 制作工具 | [build.py](../build.py) 调用 [素材生成](../tools/assets.py)、[校园烘焙](../tools/campus.py) 和 [客户端构建](../src/client32.py)。 |
+
+源码文件名末尾的数字是模块历史编号。游戏版本在 [product.h](../src/product.h)。[community.h](../src/community.h) 选择协作素材与独立存档。不要删除此标记。首页、车辆、存档共用稳定的内部编号，切勿为了展示排序重排旧编号。
+
+## 本地命令
+
+先完成 [环境准备](../README.md)。在项目根目录的 PowerShell 中执行。下面用 `$py` 表示虚拟环境中的解释器。
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py -X utf8 tools/audit.py
+& $py -X utf8 -u tools/test.py --routes-only
+& $py -X utf8 -u build.py --jobs 2
+& $py -X utf8 -u build.py --check
+```
+
+- 只改 C++ 或菜单文字，使用 `build.py --code-only`，会重新生成字库和校验资源。
+- 初次运行 `build.py` 会完整生成资源。再次执行会复用未变的地图。使用 `--assets-only` 可跳过编译客户端。修改美术源请重新完整构建。
+- 只调校园赛道时可用 `build.py --maps 4 8 26`，前提是已生成过所有资源。有效编号为 0–22 和 26。23–25 是野外赛道，27–42 是由客户端生成的山海场地。
+- 校园按 48 米分块，生成行车网格、8192² 太阳深度图、4096² 天顶高度图。仅有顶点数据逐字节相同时复用已有遮蔽。其他情况下自动重新烘焙。使用 `--exact-ao` 强制进行较慢的 18 向重算。
+- [无损反射](../tools/probes.py)在 24 张图上分别保留白墙、红墙两套环境。每个点依次为 ±X、±Y、±Z 六个 128 × 128 RGB 面。白墙文件使用 XZ 无损压缩，红墙保存每字节相对于白墙的差，构建时按模 256 还原。修改采样点后同时更新两套。将原生采样输出放在独立文件夹，执行 `python tools/probes.py 采样目录 --maps 8` 重新打包，附加 `--check` 可逐字节核验。
+- [剧情地形](terrain.md)将高程、道路、建筑和水体按原顺序还原。章节封面在 `assets/story/card22-*.bin.xz`，按 1600 × 900 RGB 无损解压。
+- 车库会先生成车身、车轮，再用 [garage.py](../tools/garage.py) 安装 Blender 制作的灯具、底板、紧固件和轮组并烘焙自阴影。只在改动基础车型挂点时才需要 Blender 5.3。请先运行 `python src/coachwork.py` 生成没有附件的底模，然后运行 `blender --background --factory-startup --python-exit-code 1 --python src/garage_detail.py -- --blend`。可编辑文件在 `art/Garage-details.blend`，请将生成的 `assets/garage/details.bin.xz` 与清单更新一起提交。重新构建会自动安装新附件。
+- 公开版的 S8 在内部车位 20。日常客户端保留原 458，另把 S8 追加到内部车位 33，避免改变旧档编号。拉力车固定使用 27 至 32。公开版和日常客户端共用驾驶、文字与灯光逻辑。合作开发使用独立的开发存档，无需导入任何个人档案。更新资源后先核对来源，再用 `python tools/assets.py --index` 刷新输入校验值。
+
+## 验收层次
+
+```powershell
+& $py -X utf8 -u tools/test.py --extended
+& $py -X utf8 -u tools/test.py --s8
+& $py -X utf8 -u src/verify35.py modes input garage stories journeys season cups
+& $py -X utf8 -u src/verify35.py roads allcars rally rally-road ghost
+& $py -X utf8 -u src/retail_smoke32.py --ghost
+& $py -X utf8 -u src/retail_smoke32.py
+```
+
+无窗口用例会尝试制造锁冲突、损坏、写入中断、恢复和两档切换，工作目录由脚本临时创建。完整回归额外运行多种车型与驾驶组合。
+
+实机诊断需要 Windows 图形桌面和 OpenGL 驱动。结果在 `.stage33/validate-*.log` 和 `.stage33/evidence/`。先运行 `verify35.py ghost` 生成测试圈，再运行 `retail_smoke32.py --ghost`。后者使用正式程序、独立环境变量和临时目录，覆盖同类名窗口与重复启动。普通启动验收在切换车辆、剧情、设置和拉力赛车后重启。测试时请勿修改游戏目录或手动操作测试窗口。
+
+GitHub Actions 运行输入检查、编译和无窗口测试。手动触发时还执行全量构建。托管环境的测试不能替代本机图形、声音和手柄体验。
+
+## 兼容规则
+
+1. 竞技的「有上限」通过渐进阻力增加高速加速难度。保留氮气提速和超越标称速度的空间。「无上限」关闭该附加阻力，保留抓地、空气阻力、制动与碰撞。
+2. 个人最快圈、最高时速和影车按赛道与极速档分组。比赛从本档完整可回放的记录中选择最快目标，回放页可选具体车。没有同档记录就不显示其他档位的车。
+3. 切换首页模式不应改写所选赛道和车辆。剧情退回先前的列表与选择。开发者信息仅见于标题页和指南。
+4. 不把编译或显卡诊断输出提交到仓库。每次正式发布提交一份 Git 记录和三段式版本标签。
+
+## 资料
+
+[MinGW-w64 与 MSYS2 环境](https://www.msys2.org/docs/environments/) · [GitHub 文件大小说明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) · [Xbox 菜单导航建议](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) · [Windows 顶层窗口枚举](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumwindows) · [文件共享与锁](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)
