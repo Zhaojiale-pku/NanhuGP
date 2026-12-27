@@ -1,0 +1,24 @@
+南湖飞车 · 地图数据署名与获取方式
+
+地图数据 © OpenStreetMap contributors  https://www.openstreetmap.org/copyright
+矢量来源 OpenFreeMap  https://openfreemap.org/
+图层结构 © OpenMapTiles  https://openmaptiles.org/
+地物数据许可 Open Database License (ODbL) 1.0  https://opendatacommons.org/licenses/odbl/1-0/
+
+assets/osm/survey22-0.bin.xz 至 survey22-11.bin.xz 保留 12 个场地使用的完整派生地物层。
+内容包括道路、中心线、建筑外墙、屋顶和水面。原始几何经裁剪、局部米制投影、
+地表高度拟合、三角化、立面挤出及分块。该组数据按 ODbL 1.0 单独提供，可免费
+下载、解压和复用，不适用本游戏的非商业使用限制。文件未加密，解码方式见下文。
+下载 https://github.com/Zhaojiale-pku/NanhuGP/tree/main/assets/osm
+格式 https://github.com/Zhaojiale-pku/NanhuGP/blob/main/docs/terrain.md
+
+每份文件用标准 XZ 压缩。解压后连续读取不带对齐填充的小端记录。
+每条记录以 uint32 顶点数和六个 float32 包围盒分量开始。
+每个顶点为三个 float32 坐标、三个 int8 法线分量、一个预留字节、三个 uint8
+颜色通道和一个 uint8 材质编号。每四个顶点组成一面。编号 79 为路面，70 为标线，
+80 为墙面，74 为屋顶，77 为水体。构建时按编号附在独立高程层之后。
+
+高程资料来自 AWS Terrain Tiles  https://registry.opendata.aws/terrain-tiles/
+SRTM data courtesy of the U.S. Geological Survey. SRTM source NASA / NGA.
+GMTED2010 data courtesy of the U.S. Geological Survey.
+模型和路线经过游戏化调整，不可用于导航或实际测绘。
